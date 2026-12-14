@@ -6,7 +6,7 @@
     <title>Link Accessible Name Checker Bookmarklet | SpotCheck</title>
     <meta
       name="description"
-      content="Audits every link on a page for accessible names, generic text, and placeholder hrefs."
+      content="Audits every link on a page for accessible names, generic text, placeholder hrefs, and conflicting names or destinations."
     />
     <meta property="og:type" content="website" />
     <meta
@@ -20,7 +20,7 @@
     />
     <meta
       property="og:description"
-      content="Audits every link on a page for accessible names, generic text, and placeholder hrefs."
+      content="Audits every link on a page for accessible names, generic text, placeholder hrefs, and conflicting names or destinations."
     />
     <meta
       property="og:image"
@@ -41,7 +41,7 @@
     />
     <meta
       name="twitter:description"
-      content="Audits every link on a page for accessible names, generic text, and placeholder hrefs."
+      content="Audits every link on a page for accessible names, generic text, placeholder hrefs, and conflicting names or destinations."
     />
     <meta
       name="twitter:image"
@@ -86,23 +86,21 @@
       <div id="theme-toggle-container" class="theme-toggle-container"></div>
       <div class="tophat">
         <a href="index.html" class="tophat__link">
-          <span
-            class="logo-header"
-            role="img"
-            alt="SpotCheck logo - home"
-          ></span
+          <span class="sr-only">SpotCheck logo - home</span>
+          <span class="logo-header" aria-hidden="true"></span
         ></a>
       </div>
       <div class="wrap">
         <a href="index.html" class="bookmarklet-back__link">All tools</a>
         <h1 class="site-header__title">
           Link Accessibility Auditor
-          <div class="version">v.1.2.1</div>
+          <div class="version">v.1.3.0</div>
         </h1>
         <p class="site-header__lede">
           Run this on any page to check every &lt;a&gt; element for a real
-          accessible name, flag generic text like "click here", and catch
-          placeholder hrefs being used as fake buttons.
+          accessible name, flag generic text like "click here", catch
+          placeholder hrefs being used as fake buttons, and find links whose
+          names and destinations conflict.
         </p>
       </div>
     </header>
@@ -118,12 +116,12 @@
           <div class="bookmarklet-row">
             <a
               class="bookmarklet"
-              href="javascript:!function()%7Bvar%20e%3Dwindow%2Ct%3Ddocument%2Cn%3D%22__a11yLinkAuditor%22%3Bif(e%5Bn%5D)e%5Bn%5D.clear()%3Belse%7Bvar%20i%2Cr%2Co%2Ca%3D%7Bgreen%3A%22%231a7d4f%22%2Cgold%3A%22%238b6800%22%2Cred%3A%22%23be412a%22%7D%2Cl%3D%7Bgreen%3A%225px%20solid%22%2Cgold%3A%226px%20dotted%22%2Cred%3A%225px%20dashed%22%7D%2Cs%3D%7Bgreen%3A%22%233fbf7f%22%2Cgold%3A%22%23e0b84f%22%2Cred%3A%22%23e06a4f%22%7D%2Cd%3D%7Bok%3A%22green%22%2Cshort%3A%22gold%22%2Cgeneric%3A%22red%22%2Cmissing%3A%22red%22%7D%2Cc%3D%7Bok%3A%22Link%20text%22%2Cshort%3A%22Very%20short%20link%20text%2C%20confirm%20it%20is%20descriptive%22%2Cgeneric%3A%22Generic%20text%20out%20of%20context%22%2Cmissing%3A%22No%20accessible%20name%22%7D%2Cu%3D%5B%22ok%22%2C%22generic%22%5D%2Cp%3D%5B%22click%20here%22%2C%22here%22%2C%22read%20more%22%2C%22more%22%2C%22link%22%2C%22more%20info%22%2C%22learn%20more%22%2C%22this%20link%22%5D%2Cf%3D%22data-a11y-link-check-note%22%2Cg%3D%22SLOT%22%2Ch%3D%5B%5D%2Cx%3D%7Bgreen%3A0%2Cgold%3A0%2Cred%3A0%7D%2Cb%3Dnull%3By(%22a%22).forEach(function(e)%7Bvar%20t%3DA(e)%2Cn%3Dfunction(e)%7Breturn%20e%3F-1!%3D%3Dp.indexOf(e.toLowerCase())%3F%22generic%22%3Ae.length%3C4%3F%22short%22%3A%22ok%22%3A%22missing%22%7D(t)%2Ci%3Dd%5Bn%5D%2Cr%3D%7Bel%3Ae%2Coutline%3Ae.style.outline%2Coffset%3Ae.style.outlineOffset%2Cposition%3Ae.style.position%2Cbadge%3Aw(n%2Ct)%7D%3Bx%5Bi%5D%2B%3D1%2Ce.style.outline%3Dl%5Bi%5D%2B%22%20%22%2Ba%5Bi%5D%2Ce.style.outlineOffset%3D%223px%22%2Ce.setAttribute(f%2CC(n%2Ct))%2C%22static%22%3D%3D%3DgetComputedStyle(e).position%26%26(e.style.position%3D%22relative%22)%2Ce.insertBefore(r.badge%2Ce.firstChild)%2Ch.push(r)%7D)%2Ci%3Dt.createElement(%22div%22)%2Cr%3Dt.createElement(%22strong%22)%2Co%3Dt.createElement(%22button%22)%2Ci.setAttribute(%22data-a11y-link-check%22%2C%22panel%22)%2Ci.setAttribute(%22role%22%2C%22status%22)%2Ci.style.cssText%3D%5B%22position%3Afixed%22%2C%22right%3A16px%22%2C%22bottom%3A16px%22%2C%22max-width%3A300px%22%2C%22padding%3A12px%2032px%2012px%2016px%22%2C%22border-radius%3A6px%22%2C%22background%3A%23181720%22%2C%22color%3A%23e7eaed%22%2C%22font%3A400%2014px%2F1.5%20Arial%2C%20Helvetica%2C%20%5C%22Helvetica%20Neue%5C%22%2C%20sans-serif%22%2C%22box-shadow%3A0%208px%2024px%20rgba(0%2C0%2C0%2C0.35)%22%2C%22z-index%3A2147483647%22%5D.join(%22%3B%22)%2Cr.textContent%3D%22Link%20Accessibility%20Auditor%22%2Cr.style.cssText%3D%22display%3Ablock%3Bmargin-bottom%3A4px%3Bcolor%3A%23fff%22%2Ci.appendChild(r)%2Ci.appendChild(E(%22green%22%2C%22correct%22))%2Ci.appendChild(E(%22gold%22%2C%22flagged%22))%2Ci.appendChild(E(%22red%22%2C%22incorrect%22))%2Co.type%3D%22button%22%2Co.textContent%3D%22%C3%97%22%2Co.setAttribute(%22aria-label%22%2C%22Clear%20the%20link%20audit%20results%22)%2Co.style.cssText%3D%5B%22position%3Aabsolute%22%2C%22top%3A6px%22%2C%22right%3A6px%22%2C%22width%3A24px%22%2C%22height%3A24px%22%2C%22padding%3A2px%206px%22%2C%22border%3Anone%22%2C%22background%3Atransparent%22%2C%22color%3A%23e7eaed%22%2C%22font%3A16px%2F1%20Arial%2C%20Helvetica%2C%20%5C%22Helvetica%20Neue%5C%22%2C%20sans-serif%22%2C%22cursor%3Apointer%22%5D.join(%22%3B%22)%2Co.addEventListener(%22click%22%2CN)%2Ci.appendChild(o)%2Cb%3Di%2Ct.body.appendChild(b)%2Ce%5Bn%5D%3D%7Bclear%3AN%7D%7Dfunction%20m(e)%7Breturn(e%7C%7C%22%22).replace(%2F%5Cs%2B%2Fg%2C%22%20%22).trim()%7Dfunction%20y(e%2Cn)%7Bvar%20i%3D%5B%5D%2Cr%3Dnew%20WeakSet%3Breturn%20function%20t(n)%7B(function(e)%7Bif(e.tagName%3D%3D%3Dg%26%26e.assignedElements)%7Bvar%20t%3De.assignedElements(%7Bflatten%3A!0%7D)%3Bif(t.length)return%20t%7Dreturn%20Array.prototype.slice.call(e.children)%7D)(n).forEach(function(n)%7Br.has(n)%7C%7C(r.add(n)%2Cn.matches(e)%26%26i.push(n)%2Cn.shadowRoot%3Ft(n.shadowRoot)%3At(n))%7D)%7D(n%7C%7Ct.body)%2Ci%7Dfunction%20v(e)%7Bvar%20n%3Dm(e.getAttribute(%22aria-labelledby%22))%3Breturn%20n%3Fm(n.split(%22%20%22).map(function(n)%7Breturn%20function(e)%7Breturn%20e%3Fm(e.textContent)%3A%22%22%7D(function(e%2Cn)%7Bvar%20i%3De.getRootNode()%3Breturn(i.getElementById%3Fi.getElementById(n)%3Anull)%7C%7Ct.getElementById(n)%7D(e%2Cn))%7D).join(%22%20%22))%3A%22%22%7Dfunction%20k(e)%7Bvar%20t%3D%5B%5D%3Breturn%20function%20e(n)%7B(function(e)%7Bif(e.tagName%3D%3D%3Dg%26%26e.assignedNodes)%7Bvar%20t%3De.assignedNodes(%7Bflatten%3A!0%7D)%3Bif(t.length)return%20t%7Dreturn%20Array.prototype.slice.call(e.childNodes)%7D)(n).forEach(function(n)%7B3!%3D%3Dn.nodeType%3F1%3D%3D%3Dn.nodeType%26%26(n.matches(%22%5Baria-hidden%3D%5C%22true%5C%22%5D%22)%7C%7C(n.shadowRoot%3Fe(n.shadowRoot)%3Ae(n)))%3At.push(n.nodeValue)%7D)%7D(e.shadowRoot%7C%7Ce)%2Cm(t.join(%22%20%22))%7Dfunction%20A(e)%7Breturn%20v(e)%7C%7Cm(e.getAttribute(%22aria-label%22))%7C%7Ck(e)%7C%7Cfunction(e)%7Bvar%20t%3Dy(%22img%5Balt%5D%22%2Ce)%5B0%5D%3Breturn%20t%3Fm(t.getAttribute(%22alt%22))%3A%22%22%7D(e)%7C%7Cm(e.getAttribute(%22title%22))%7Dfunction%20C(e%2Ct)%7Breturn-1%3D%3D%3Du.indexOf(e)%3Fc%5Be%5D%3Ac%5Be%5D%2B%22%3A%20%5C%22%22%2Bt%2B%22%5C%22%22%7Dfunction%20w(e%2Cn)%7Bvar%20i%3Dt.createElement(%22span%22)%3Breturn%20i.setAttribute(%22data-a11y-link-check%22%2C%22badge%22)%2Ci.setAttribute(%22aria-hidden%22%2C%22true%22)%2Ci.textContent%3DC(e%2Cn)%2Ci.style.cssText%3D%5B%22position%3Aabsolute%22%2C%22top%3A0%22%2C%22left%3A0%22%2C%22transform%3AtranslateY(-100%25)%22%2C%22max-width%3Amin(90vw%2C%2024rem)%22%2C%22padding%3A4px%208px%22%2C%22border-radius%3A4px%22%2C%22background%3A%22%2Ba%5Bd%5Be%5D%5D%2C%22color%3A%23fff%22%2C%22font%3A500%2016px%2F1.2%20Arial%2C%20Helvetica%2C%20%5C%22Helvetica%20Neue%5C%22%2C%20sans-serif%22%2C%22z-index%3A2147483646%22%2C%22pointer-events%3Anone%22%2C%22white-space%3A%20nowrap%22%5D.join(%22%3B%22)%2Ci%7Dfunction%20E(e%2Cn)%7Bvar%20i%3Dt.createElement(%22p%22)%2Cr%3Dt.createElement(%22span%22)%3Breturn%20i.style.cssText%3D%22margin%3A0%3Bpadding%3A0%3Bcolor%3A%23fff%22%2Cr.textContent%3D%22%E2%97%8F%22%2Cr.style.cssText%3D%22color%3A%22%2Bs%5Be%5D%2B%22%3Bmargin-right%3A6px%22%2Ci.appendChild(r)%2Ci.appendChild(t.createTextNode(x%5Be%5D%2B%22%20%22%2Bn))%2Ci%7Dfunction%20N()%7Bh.forEach(function(e)%7Be.el.style.outline%3De.outline%2Ce.el.style.outlineOffset%3De.offset%2Ce.el.style.position%3De.position%2Ce.el.removeAttribute(f)%2Cm(e.el.getAttribute(%22style%22))%7C%7Ce.el.removeAttribute(%22style%22)%2Ce.badge.parentNode%26%26e.badge.parentNode.removeChild(e.badge)%7D)%2Ch%3D%5B%5D%2Cb%26%26b.parentNode%26%26b.parentNode.removeChild(b)%2Cb%3Dnull%2Cdelete%20e%5Bn%5D%7D%7D()%3B"
+              href="javascript:!function()%7Bvar%20e%3Dwindow%2Ct%3Ddocument%2Cn%3D%22__a11yLinkAuditor%22%3Bif(e%5Bn%5D)e%5Bn%5D.clear()%3Belse%7Bvar%20i%2Cr%2Co%2Ca%2Cl%2Cs%3D%7Bgreen%3A%22%231a7d4f%22%2Cgold%3A%22%238b6800%22%2Cred%3A%22%23be412a%22%7D%2Cd%3D%7Bgreen%3A%225px%20solid%22%2Cgold%3A%226px%20dotted%22%2Cred%3A%225px%20dashed%22%7D%2Cc%3D%7Bgreen%3A%22%233fbf7f%22%2Cgold%3A%22%23e0b84f%22%2Cred%3A%22%23e06a4f%22%7D%2Cu%3D%7Bok%3A%22green%22%2Cconflict%3A%22gold%22%2Cshort%3A%22gold%22%2Cgeneric%3A%22red%22%2Cmissing%3A%22red%22%7D%2Cf%3D%7Bok%3A%22Link%20text%22%2Cconflict%3A%22Link%20text%22%2Cshort%3A%22Very%20short%20link%20text%2C%20confirm%20it%20is%20descriptive%22%2Cgeneric%3A%22Generic%20text%20out%20of%20context%22%2Cmissing%3A%22No%20accessible%20name%22%7D%2Cp%3D%22Same%20name%20goes%20to%20a%20different%20destination%22%2Cg%3D%22Same%20destination%20has%20a%20different%20name%22%2Ch%3D%5B%22ok%22%2C%22conflict%22%2C%22generic%22%5D%2Cm%3D%5B%22click%20here%22%2C%22here%22%2C%22read%20more%22%2C%22more%22%2C%22link%22%2C%22more%20info%22%2C%22learn%20more%22%2C%22this%20link%22%5D%2Cx%3D%2F%5E(%23%5B0!%5D%3F%7Cjavascript%3A.*)%24%2Fi%2Cb%3D%2F%5Ehttps%3F%3A%24%2F%2Cy%3D%22data-a11y-link-check-note%22%2Cv%3D%22SLOT%22%2Ck%3D%5B%5D%2CA%3D%7Bgreen%3A0%2Cgold%3A0%2Cred%3A0%7D%2CC%3Dnull%3Bi%3DE(%22a%22).map(O)%2Cr%3Di.filter(H)%2Ci.forEach(function(e)%7Bz(e%2Cfunction(e%2Ct)%7Bvar%20n%3D%5B%5D%3Bif(!H(e))return%20n%3Bvar%20i%3Dt.filter(function(t)%7Breturn%20t.nameKey%3D%3D%3De.nameKey%26%26t.destination!%3D%3De.destination%7D)%2Cr%3Dt.filter(function(t)%7Breturn%20t.destination%3D%3D%3De.destination%26%26t.nameKey!%3D%3De.nameKey%7D)%3Breturn%20i.length%26%26n.push(p%2B%22%3A%20%22%2BS(i.map(I)))%2Cr.length%26%26n.push(g%2B%22%3A%20%22%2BS(r.map(B)))%2Cn%7D(e%2Cr))%7D)%2Co%3Dt.createElement(%22div%22)%2Ca%3Dt.createElement(%22strong%22)%2Cl%3Dt.createElement(%22button%22)%2Co.setAttribute(%22data-a11y-link-check%22%2C%22panel%22)%2Co.setAttribute(%22role%22%2C%22status%22)%2Co.style.cssText%3D%5B%22position%3Afixed%22%2C%22right%3A16px%22%2C%22bottom%3A16px%22%2C%22max-width%3A300px%22%2C%22padding%3A12px%2032px%2012px%2016px%22%2C%22border-radius%3A6px%22%2C%22background%3A%23181720%22%2C%22color%3A%23e7eaed%22%2C%22font%3A400%2014px%2F1.5%20Arial%2C%20Helvetica%2C%20%5C%22Helvetica%20Neue%5C%22%2C%20sans-serif%22%2C%22box-shadow%3A0%208px%2024px%20rgba(0%2C0%2C0%2C0.35)%22%2C%22z-index%3A2147483647%22%5D.join(%22%3B%22)%2Ca.textContent%3D%22Link%20Accessibility%20Auditor%22%2Ca.style.cssText%3D%22display%3Ablock%3Bmargin-bottom%3A4px%3Bcolor%3A%23fff%22%2Co.appendChild(a)%2Co.appendChild(U(%22green%22%2C%22correct%22))%2Co.appendChild(U(%22gold%22%2C%22flagged%22))%2Co.appendChild(U(%22red%22%2C%22incorrect%22))%2Cl.type%3D%22button%22%2Cl.textContent%3D%22%C3%97%22%2Cl.setAttribute(%22aria-label%22%2C%22Clear%20the%20link%20audit%20results%22)%2Cl.style.cssText%3D%5B%22position%3Aabsolute%22%2C%22top%3A6px%22%2C%22right%3A6px%22%2C%22width%3A24px%22%2C%22height%3A24px%22%2C%22padding%3A2px%206px%22%2C%22border%3Anone%22%2C%22background%3Atransparent%22%2C%22color%3A%23e7eaed%22%2C%22font%3A16px%2F1%20Arial%2C%20Helvetica%2C%20%5C%22Helvetica%20Neue%5C%22%2C%20sans-serif%22%2C%22cursor%3Apointer%22%5D.join(%22%3B%22)%2Cl.addEventListener(%22click%22%2CV)%2Co.appendChild(l)%2CC%3Do%2Ct.body.appendChild(C)%2Ce%5Bn%5D%3D%7Bclear%3AV%7D%7Dfunction%20w(e)%7Breturn(e%7C%7C%22%22).replace(%2F%5Cs%2B%2Fg%2C%22%20%22).trim()%7Dfunction%20E(e%2Cn)%7Bvar%20i%3D%5B%5D%2Cr%3Dnew%20WeakSet%3Breturn%20function%20t(n)%7B(function(e)%7Bif(e.tagName%3D%3D%3Dv%26%26e.assignedElements)%7Bvar%20t%3De.assignedElements(%7Bflatten%3A!0%7D)%3Bif(t.length)return%20t%7Dreturn%20Array.prototype.slice.call(e.children)%7D)(n).forEach(function(n)%7Br.has(n)%7C%7C(r.add(n)%2Cn.matches(e)%26%26i.push(n)%2Cn.shadowRoot%3Ft(n.shadowRoot)%3At(n))%7D)%7D(n%7C%7Ct.body)%2Ci%7Dfunction%20N(e)%7Bvar%20n%3Dw(e.getAttribute(%22aria-labelledby%22))%3Breturn%20n%3Fw(n.split(%22%20%22).map(function(n)%7Breturn%20function(e)%7Breturn%20e%3Fw(e.textContent)%3A%22%22%7D(function(e%2Cn)%7Bvar%20i%3De.getRootNode()%3Breturn(i.getElementById%3Fi.getElementById(n)%3Anull)%7C%7Ct.getElementById(n)%7D(e%2Cn))%7D).join(%22%20%22))%3A%22%22%7Dfunction%20T(e)%7Bvar%20t%3D%5B%5D%3Breturn%20function%20e(n)%7B(function(e)%7Bif(e.tagName%3D%3D%3Dv%26%26e.assignedNodes)%7Bvar%20t%3De.assignedNodes(%7Bflatten%3A!0%7D)%3Bif(t.length)return%20t%7Dreturn%20Array.prototype.slice.call(e.childNodes)%7D)(n).forEach(function(n)%7B3!%3D%3Dn.nodeType%3F1%3D%3D%3Dn.nodeType%26%26(n.matches(%22%5Baria-hidden%3D%5C%22true%5C%22%5D%22)%7C%7C(n.shadowRoot%3Fe(n.shadowRoot)%3Ae(n)))%3At.push(n.nodeValue)%7D)%7D(e.shadowRoot%7C%7Ce)%2Cw(t.join(%22%20%22))%7Dfunction%20L(e)%7Breturn%20N(e)%7C%7Cw(e.getAttribute(%22aria-label%22))%7C%7CT(e)%7C%7Cfunction(e)%7Bvar%20t%3DE(%22img%5Balt%5D%22%2Ce)%5B0%5D%3Breturn%20t%3Fw(t.getAttribute(%22alt%22))%3A%22%22%7D(e)%7C%7Cw(e.getAttribute(%22title%22))%7Dfunction%20R(e)%7Breturn%20e.getClientRects().length%3E0%26%26%22visible%22%3D%3D%3DgetComputedStyle(e).visibility%26%26!e.closest(%22%5Baria-hidden%3D%5C%22true%5C%22%5D%2C%20%5Binert%5D%22)%7Dfunction%20j(e)%7Bvar%20n%3Dw(e.getAttribute(%22href%22)%7C%7Ce.getAttribute(%22xlink%3Ahref%22))%3Bif(!n%7C%7Cx.test(n))return%22%22%3Btry%7Bvar%20i%3Dnew%20URL(n%2Ct.baseURI)%3Breturn%20b.test(i.protocol)%26%26(i.pathname%3Di.pathname.replace(%2F%5C%2F%2B%24%2F%2C%22%22))%2Ci.href%7Dcatch(e)%7Breturn%20n%7D%7Dfunction%20O(e)%7Bvar%20t%3DL(e)%3Breturn%7Bel%3Ae%2Cname%3At%2CnameKey%3At.toLowerCase()%2Cdestination%3AR(e)%3Fj(e)%3A%22%22%7D%7Dfunction%20H(e)%7Breturn%20Boolean(e.nameKey%26%26e.destination)%7Dfunction%20K(e)%7Breturn%20e.length%3C%3D48%3Fe%3Ae.slice(0%2C48)%2B%22%E2%80%A6%22%7Dfunction%20S(e)%7Bvar%20t%3Dfunction(e)%7Breturn%20e.filter(function(t%2Cn)%7Breturn%20e.indexOf(t)%3D%3D%3Dn%7D)%7D(e)%2Cn%3Dt.slice(0%2C2).map(K).join(%22%2C%20%22)%2Ci%3Dt.length-2%3Breturn%20i%3E0%3Fn%2B%22%2C%20and%20%22%2Bi%2B%22%20more%22%3An%7Dfunction%20B(e)%7Breturn%22%5C%22%22%2BK(e.name)%2B%22%5C%22%22%7Dfunction%20I(t)%7Bvar%20n%3De.location.origin%2B%22%2F%22%3Breturn%200%3D%3D%3Dt.destination.indexOf(n)%3Ft.destination.slice(n.length-1)%3At.destination%7Dfunction%20%24(e%2Cn)%7Bvar%20i%3Dt.createElement(%22span%22)%3Breturn%20i.setAttribute(%22data-a11y-link-check%22%2C%22badge%22)%2Ci.setAttribute(%22aria-hidden%22%2C%22true%22)%2Ci.textContent%3Dn%2Ci.style.cssText%3D%5B%22position%3Aabsolute%22%2C%22top%3A0%22%2C%22left%3A0%22%2C%22transform%3AtranslateY(-100%25)%22%2C%22width%3Amax-content%22%2C%22max-width%3Amin(90vw%2C%2024rem)%22%2C%22padding%3A4px%208px%22%2C%22border-radius%3A4px%22%2C%22background%3A%22%2Bs%5Bu%5Be%5D%5D%2C%22color%3A%23fff%22%2C%22font%3A500%2016px%2F1.2%20Arial%2C%20Helvetica%2C%20%5C%22Helvetica%20Neue%5C%22%2C%20sans-serif%22%2C%22z-index%3A2147483646%22%2C%22pointer-events%3Anone%22%2C%22white-space%3Anormal%22%2C%22overflow-wrap%3Aanywhere%22%5D.join(%22%3B%22)%2Ci%7Dfunction%20z(e%2Ct)%7Bvar%20n%3De.el%2Ci%3Dfunction(e%2Ct)%7Breturn%20e%3F-1!%3D%3Dm.indexOf(e.toLowerCase())%3F%22generic%22%3Ae.length%3C4%3F%22short%22%3At.length%3F%22conflict%22%3A%22ok%22%3A%22missing%22%7D(e.name%2Ct)%2Cr%3Dfunction(e%2Ct%2Cn)%7Bvar%20i%3Df%5Be%5D%3Breturn-1!%3D%3Dh.indexOf(e)%26%26(i%2B%3D%22%3A%20%5C%22%22%2Bt%2B%22%5C%22%22)%2C%5Bi%5D.concat(n).join(%22.%20%22)%7D(i%2Ce.name%2Ct)%2Co%3Du%5Bi%5D%2Ca%3D%7Bel%3An%2Coutline%3An.style.outline%2Coffset%3An.style.outlineOffset%2Cposition%3An.style.position%2Cbadge%3A%24(i%2Cr)%7D%3BA%5Bo%5D%2B%3D1%2Cn.style.outline%3Dd%5Bo%5D%2B%22%20%22%2Bs%5Bo%5D%2Cn.style.outlineOffset%3D%223px%22%2Cn.setAttribute(y%2Cr)%2C%22static%22%3D%3D%3DgetComputedStyle(n).position%26%26(n.style.position%3D%22relative%22)%2Cn.insertBefore(a.badge%2Cn.firstChild)%2Ck.push(a)%7Dfunction%20U(e%2Cn)%7Bvar%20i%3Dt.createElement(%22p%22)%2Cr%3Dt.createElement(%22span%22)%3Breturn%20i.style.cssText%3D%22margin%3A0%3Bpadding%3A0%3Bcolor%3A%23fff%22%2Cr.textContent%3D%22%E2%97%8F%22%2Cr.style.cssText%3D%22color%3A%22%2Bc%5Be%5D%2B%22%3Bmargin-right%3A6px%22%2Ci.appendChild(r)%2Ci.appendChild(t.createTextNode(A%5Be%5D%2B%22%20%22%2Bn))%2Ci%7Dfunction%20V()%7Bk.forEach(function(e)%7Be.el.style.outline%3De.outline%2Ce.el.style.outlineOffset%3De.offset%2Ce.el.style.position%3De.position%2Ce.el.removeAttribute(y)%2Cw(e.el.getAttribute(%22style%22))%7C%7Ce.el.removeAttribute(%22style%22)%2Ce.badge.parentNode%26%26e.badge.parentNode.removeChild(e.badge)%7D)%2Ck%3D%5B%5D%2CC%26%26C.parentNode%26%26C.parentNode.removeChild(C)%2CC%3Dnull%2Cdelete%20e%5Bn%5D%7D%7D()%3B"
               onclick="return false;"
               data-bookmarklet="link-accessibility-auditor"
               >SpotCheck - Link Auditor</a
             >
-            <p class="updated-on">last updated: 09/18/2026</p>
+            <p class="updated-on">last updated: 12/08/2026</p>
           </div>
           <ol class="steps">
             <li>
@@ -169,7 +167,7 @@
           <h2 id="legend-heading">What the colors mean</h2>
           <p class="section-intro">
             Every link on the page gets a colored outline based on its
-            accessible name.
+            accessible name and how it compares with the other links.
           </p>
           <div class="legend">
             <div class="legend__item legend__item--green">
@@ -183,8 +181,9 @@
               <span class="legend__item-swatch" aria-hidden="true"></span>
               <span class="legend__item-label">Flagged</span>
               <p class="legend__item-body">
-                The link works but its accessible name is very short, worth a
-                second look to confirm it is descriptive.
+                The link's accessible name is very short, another link has the
+                same name but goes somewhere else, or another link goes to the
+                same place under a different name.
               </p>
             </div>
             <div class="legend__item legend__item--red">
@@ -232,9 +231,24 @@
                 </li>
                 <li class="demo__sample-item">
                   <span class="demo__link-icon" aria-hidden="true">→</span>
-                  <a class="demo__link" href="#" aria-label="View pricing plans"
+                  <a
+                    class="demo__link"
+                    href="#pricing"
+                    aria-label="View pricing plans"
                     >See plans</a
                   >
+                </li>
+                <li class="demo__sample-item">
+                  <span class="demo__link-icon" aria-hidden="true">→</span>
+                  <a class="demo__link" href="#pricing">Compare plans</a>
+                </li>
+                <li class="demo__sample-item">
+                  <span class="demo__link-icon" aria-hidden="true">→</span>
+                  <a class="demo__link" href="#contact-sales">Contact us</a>
+                </li>
+                <li class="demo__sample-item">
+                  <span class="demo__link-icon" aria-hidden="true">→</span>
+                  <a class="demo__link" href="#contact-support">Contact us</a>
                 </li>
               </ul>
             </div>
@@ -295,6 +309,22 @@
                 <p class="criteria__desc">
                   For the strictest conformance level, link text alone, without
                   any surrounding context, should describe its destination.
+                </p>
+              </div>
+            </li>
+            <li class="criteria__item">
+              <span class="criteria__number">3.2.4</span>
+              <div class="criteria__body">
+                <a
+                  class="criteria__link"
+                  href="https://www.w3.org/WAI/WCAG22/Understanding/consistent-identification"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Consistent Identification</a
+                ><span class="criteria__level">(Level AA)</span>
+                <p class="criteria__desc">
+                  Links that do the same thing across a set of pages should be
+                  named consistently.
                 </p>
               </div>
             </li>
@@ -361,6 +391,7 @@
 
   var LEVELS = {
     ok: "green",
+    conflict: "gold",
     short: "gold",
     generic: "red",
     missing: "red",
@@ -368,12 +399,18 @@
 
   var BADGES = {
     ok: "Link text",
+    conflict: "Link text",
     short: "Very short link text, confirm it is descriptive",
     generic: "Generic text out of context",
     missing: "No accessible name",
   };
 
-  var QUOTED_KINDS = ["ok", "generic"];
+  var CONFLICTS = {
+    name: "Same name goes to a different destination",
+    destination: "Same destination has a different name",
+  };
+
+  var QUOTED_KINDS = ["ok", "conflict", "generic"];
 
   var GENERIC_NAMES = [
     "click here",
@@ -387,7 +424,12 @@
   ];
 
   var MIN_NAME_LENGTH = 4;
+  var MAX_LISTED = 2;
+  var MAX_LISTED_LENGTH = 48;
   var HIDDEN_SELECTOR = '[aria-hidden="true"]';
+  var UNEXPOSED_SELECTOR = '[aria-hidden="true"], [inert]';
+  var PLACEHOLDER_HREF = /^(#[0!]?|javascript:.*)$/i;
+  var WEB_PROTOCOL = /^https?:$/;
   var TEXT_NODE = 3;
   var ELEMENT_NODE = 1;
   var NOTE_ATTRIBUTE = "data-a11y-link-check-note";
@@ -403,7 +445,7 @@
   }
 
   function flatChildren(node) {
-    if (node.tagName === SLOT_TAG && node.assignedElements) {
+    if (node.tagName === SLOT_TAG &amp;&amp; node.assignedElements) {
       var assigned = node.assignedElements({ flatten: true });
       if (assigned.length) {
         return assigned;
@@ -463,7 +505,7 @@
   }
 
   function flatChildNodes(node) {
-    if (node.tagName === SLOT_TAG && node.assignedNodes) {
+    if (node.tagName === SLOT_TAG &amp;&amp; node.assignedNodes) {
       var assigned = node.assignedNodes({ flatten: true });
       if (assigned.length) {
         return assigned;
@@ -514,37 +556,144 @@
     );
   }
 
-  function classify(name) {
+  function isExposed(el) {
+    return (
+      el.getClientRects().length &gt; 0 &amp;&amp;
+      getComputedStyle(el).visibility === "visible" &amp;&amp;
+      !el.closest(UNEXPOSED_SELECTOR)
+    );
+  }
+
+  function destinationOf(el) {
+    var href = normalize(
+      el.getAttribute("href") || el.getAttribute("xlink:href"),
+    );
+    if (!href || PLACEHOLDER_HREF.test(href)) {
+      return "";
+    }
+    try {
+      var url = new URL(href, d.baseURI);
+      if (WEB_PROTOCOL.test(url.protocol)) {
+        url.pathname = url.pathname.replace(/\/+$/, "");
+      }
+      return url.href;
+    } catch (error) {
+      return href;
+    }
+  }
+
+  function describe(el) {
+    var name = accessibleName(el);
+    return {
+      el: el,
+      name: name,
+      nameKey: name.toLowerCase(),
+      destination: isExposed(el) ? destinationOf(el) : "",
+    };
+  }
+
+  function isComparable(link) {
+    return Boolean(link.nameKey &amp;&amp; link.destination);
+  }
+
+  function shorten(value) {
+    if (value.length &lt;= MAX_LISTED_LENGTH) {
+      return value;
+    }
+    return value.slice(0, MAX_LISTED_LENGTH) + "…";
+  }
+
+  function unique(values) {
+    return values.filter(function (value, index) {
+      return values.indexOf(value) === index;
+    });
+  }
+
+  function summarize(values) {
+    var distinct = unique(values);
+    var listed = distinct.slice(0, MAX_LISTED).map(shorten).join(", ");
+    var extra = distinct.length - MAX_LISTED;
+    return extra &gt; 0 ? listed + ", and " + extra + " more" : listed;
+  }
+
+  function quotedName(link) {
+    return '"' + shorten(link.name) + '"';
+  }
+
+  function shortDestination(link) {
+    var origin = w.location.origin + "/";
+    return link.destination.indexOf(origin) === 0
+      ? link.destination.slice(origin.length - 1)
+      : link.destination;
+  }
+
+  function findConflicts(link, links) {
+    var notes = [];
+
+    if (!isComparable(link)) {
+      return notes;
+    }
+
+    var sameName = links.filter(function (other) {
+      return (
+        other.nameKey === link.nameKey &amp;&amp; other.destination !== link.destination
+      );
+    });
+    var sameDestination = links.filter(function (other) {
+      return (
+        other.destination === link.destination &amp;&amp; other.nameKey !== link.nameKey
+      );
+    });
+
+    if (sameName.length) {
+      notes.push(
+        CONFLICTS.name + ": " + summarize(sameName.map(shortDestination)),
+      );
+    }
+    if (sameDestination.length) {
+      notes.push(
+        CONFLICTS.destination + ": " + summarize(sameDestination.map(quotedName)),
+      );
+    }
+    return notes;
+  }
+
+  function classify(name, conflicts) {
     if (!name) {
       return "missing";
     }
     if (GENERIC_NAMES.indexOf(name.toLowerCase()) !== -1) {
       return "generic";
     }
-    if (name.length < MIN_NAME_LENGTH) {
+    if (name.length &lt; MIN_NAME_LENGTH) {
       return "short";
+    }
+    if (conflicts.length) {
+      return "conflict";
     }
     return "ok";
   }
 
-  function labelFor(kind, name) {
-    if (QUOTED_KINDS.indexOf(kind) === -1) {
-      return BADGES[kind];
+  function labelFor(kind, name, conflicts) {
+    var label = BADGES[kind];
+    if (QUOTED_KINDS.indexOf(kind) !== -1) {
+      label += ': "' + name + '"';
     }
-    return BADGES[kind] + ': "' + name + '"';
+    return [label].concat(conflicts).join(". ");
   }
 
-  function makeBadge(kind, name) {
+  function makeBadge(kind, label) {
     var badge = d.createElement("span");
 
     badge.setAttribute("data-a11y-link-check", "badge");
     badge.setAttribute("aria-hidden", "true");
-    badge.textContent = labelFor(kind, name);
+    badge.textContent = label;
     badge.style.cssText = [
       "position:absolute",
       "top:0",
       "left:0",
       "transform:translateY(-100%)",
+      "width:max-content",
       "max-width:min(90vw, 24rem)",
       "padding:4px 8px",
       "border-radius:4px",
@@ -553,27 +702,29 @@
       'font:500 16px/1.2 Arial, Helvetica, "Helvetica Neue", sans-serif',
       "z-index:2147483646",
       "pointer-events:none",
-      "white-space: nowrap",
+      "white-space:normal",
+      "overflow-wrap:anywhere",
     ].join(";");
     return badge;
   }
 
-  function mark(el) {
-    var name = accessibleName(el);
-    var kind = classify(name);
+  function mark(link, conflicts) {
+    var el = link.el;
+    var kind = classify(link.name, conflicts);
+    var label = labelFor(kind, link.name, conflicts);
     var color = LEVELS[kind];
     var record = {
       el: el,
       outline: el.style.outline,
       offset: el.style.outlineOffset,
       position: el.style.position,
-      badge: makeBadge(kind, name),
+      badge: makeBadge(kind, label),
     };
 
     counts[color] += 1;
     el.style.outline = OUTLINES[color] + " " + COLORS[color];
     el.style.outlineOffset = OUTLINE_OFFSET;
-    el.setAttribute(NOTE_ATTRIBUTE, labelFor(kind, name));
+    el.setAttribute(NOTE_ATTRIBUTE, label);
     if (getComputedStyle(el).position === "static") {
       el.style.position = "relative";
     }
@@ -581,12 +732,21 @@
     records.push(record);
   }
 
+  function audit() {
+    var links = deepQuery("a").map(describe);
+    var comparable = links.filter(isComparable);
+
+    links.forEach(function (link) {
+      mark(link, findConflicts(link, comparable));
+    });
+  }
+
   function makeCountLine(color, word) {
     var line = d.createElement("p");
     var dot = d.createElement("span");
 
     line.style.cssText = "margin:0;padding:0;color:#fff";
-    dot.textContent = "\u25cf";
+    dot.textContent = "●";
     dot.style.cssText = "color:" + DOTS[color] + ";margin-right:6px";
     line.appendChild(dot);
     line.appendChild(d.createTextNode(counts[color] + " " + word));
@@ -623,7 +783,7 @@
     wrapper.appendChild(makeCountLine("red", "incorrect"));
 
     close.type = "button";
-    close.textContent = "\u00d7";
+    close.textContent = "×";
     close.setAttribute("aria-label", "Clear the link audit results");
     close.style.cssText = [
       "position:absolute",
@@ -658,14 +818,14 @@
       }
     });
     records = [];
-    if (panel && panel.parentNode) {
+    if (panel &amp;&amp; panel.parentNode) {
       panel.parentNode.removeChild(panel);
     }
     panel = null;
     delete w[STATE_KEY];
   }
 
-  deepQuery("a").forEach(mark);
+  audit();
 
   panel = makePanel();
   d.body.appendChild(panel);
@@ -693,8 +853,19 @@
               browse a links-only list.
             </li>
             <li>
-              This check looks at accessible name only. It does not verify that
-              the destination itself matches what the link text.
+              Name comparisons ignore capitalization, and destination
+              comparisons ignore a trailing slash. Query strings and fragments
+              count as different destinations.
+            </li>
+            <li>
+              Hidden links, unnamed links, and placeholder hrefs like
+              <code class="helper-text">#</code>
+              are left out of the comparison.
+            </li>
+            <li>
+              A conflict is a prompt to review, not an automatic failure. The
+              check compares links on the current page only, and does not verify
+              that a destination matches its link text.
             </li>
           </ul>
         </section>
@@ -705,11 +876,8 @@
       <div class="wrap">
         <p>
           <a href="index.html">
-            <span
-              class="logo-footer"
-              role="img"
-              alt="SpotCheck logo - home"
-            ></span
+            <span class="sr-only">SpotCheck logo - home</span>
+            <span class="logo-footer" aria-hidden="true"></span
           ></a>
         </p>
 

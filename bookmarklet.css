@@ -351,7 +351,7 @@ main section:last-of-type {
 }
 
 .wrap {
-  max-width: 61rem;
+  max-width: 62rem;
   margin-inline: auto;
   padding-inline: var(--space-16);
 }
@@ -1348,6 +1348,223 @@ textarea.input-label-checker .demo__control {
   margin: 0;
   font-size: var(--font-size-14);
   color: var(--color-navy-soft);
+}
+
+/* Append to the end of bookmarklet.css */
+
+.bug-form {
+  display: grid;
+  gap: var(--space-24);
+  max-width: 40rem;
+}
+
+.bug-form[hidden],
+.bug-form__success[hidden],
+.bug-form__error-summary[hidden] {
+  display: none;
+}
+
+.bug-form__notice {
+  max-width: 40rem;
+  margin: 0 0 var(--space-24);
+  padding: var(--space-12) var(--space-16);
+  background: var(--color-bg-tint);
+  border-left: 4px solid var(--color-gold);
+  border-radius: var(--border-radius);
+}
+
+.bug-form__notice-text {
+  margin: 0;
+  font-size: var(--font-size-15);
+  color: var(--body-color);
+}
+
+.bug-form__notice-text strong {
+  color: var(--color-navy-dark);
+}
+
+.bug-form__field,
+.bug-form__fieldset {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.bug-form__fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.bug-form__label,
+.bug-form__legend {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--font-size-16);
+  color: var(--heading-color);
+}
+
+.bug-form__legend {
+  padding: 0;
+  margin-bottom: var(--space-8);
+}
+
+.bug-form__req {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: var(--font-size-14);
+  color: var(--color-ink-muted);
+}
+
+.bug-form__hint {
+  margin: 0;
+  font-size: var(--font-size-14);
+  color: var(--color-ink-muted);
+}
+
+.bug-form__control {
+  width: 100%;
+  margin-top: var(--space-4);
+  font-family: var(--font-body);
+  font-size: var(--font-size-16);
+  line-height: 1.5;
+  color: var(--color-navy-dark);
+  background: var(--color-surface);
+  border: 1px solid var(--color-ink-muted);
+  border-radius: var(--border-radius);
+  padding: var(--space-8) var(--space-12);
+}
+
+.bug-form__control--select {
+  cursor: pointer;
+}
+
+.bug-form__control--textarea {
+  resize: vertical;
+  min-height: 6rem;
+}
+
+.bug-form__control[aria-invalid="true"] {
+  border: 2px solid var(--color-red);
+}
+
+.bug-form__options {
+  display: grid;
+  gap: var(--space-8);
+}
+
+.bug-form__option {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+}
+
+.bug-form__radio {
+  flex-shrink: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.bug-form__option-label {
+  font-size: var(--font-size-16);
+  color: var(--body-color);
+  cursor: pointer;
+}
+
+.bug-form__field--error,
+.bug-form__fieldset--error {
+  padding-left: var(--space-12);
+  border-left: 4px solid var(--color-red);
+}
+
+.bug-form__error {
+  margin: 0;
+  font-weight: 600;
+  font-size: var(--font-size-15);
+  color: var(--color-red);
+}
+
+.bug-form__error-summary {
+  max-width: 40rem;
+  margin: 0 0 var(--space-24);
+  padding: var(--space-16) var(--space-20);
+  background: var(--color-surface);
+  border: 2px solid var(--color-red);
+  border-radius: var(--border-radius);
+}
+
+.bug-form__error-summary-title {
+  display: block;
+  margin: 0 0 var(--space-8);
+  font-size: var(--font-size-18);
+  color: var(--color-navy-dark);
+}
+
+.bug-form__error-summary-list {
+  margin: 0;
+  padding-left: var(--space-20);
+}
+
+.bug-form__error-summary-link {
+  color: var(--color-red);
+  font-weight: 600;
+}
+
+.bug-form__trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.bug-form__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-12);
+}
+
+.bug-form__submit:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+.bug-form__status {
+  margin: 0;
+  min-height: 1.5rem;
+  font-size: var(--font-size-15);
+  color: var(--body-color);
+}
+
+.bug-form__success {
+  max-width: 40rem;
+  padding: var(--space-24);
+  background: var(--color-surface);
+  border: 1px solid var(--color-hairline);
+  border-left: 4px solid var(--color-green);
+  border-radius: var(--border-radius);
+}
+
+.bug-form__success-title {
+  display: block;
+  margin: 0 0 var(--space-8);
+  font-size: var(--font-size-20);
+  color: var(--color-navy-dark);
+}
+
+.bug-form__success-text {
+  margin: 0 0 var(--space-20);
+  color: var(--body-color);
+}
+
+@media (min-width: 40rem) {
+  .bug-form__options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-12) var(--space-24);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
